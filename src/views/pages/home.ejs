@@ -1,0 +1,38 @@
+<section class="hero">
+    <h1>Where Developers Connect</h1>
+    <p>Share your knowledge, discover latest trends, and build your profile in the dev community.</p>
+    <% if (!user) { %>
+        <a href="/register" class="btn btn-primary">Join the Community</a>
+    <% } %>
+</section>
+
+<section class="latest-posts">
+    <div class="section-header">
+        <h2>Latest Stories</h2>
+    </div>
+    
+    <div class="posts-grid">
+        <% if (posts && posts.length > 0) { %>
+            <% posts.forEach(post => { %>
+                <article class="post-card">
+                    <div class="post-meta">
+                        <span class="author-name"><%= post.author ? post.author.name : "Unknown User" %></span>
+                        <span class="post-date">• <%= post.createdAt ? new Date(post.createdAt).toLocaleDateString() : "Recently" %></span>
+                    </div>
+                    <h3 class="post-title">
+                        <a href="/posts/<%= post._id %>"><%= post.title %></a>
+                    </h3>
+                    <p class="post-excerpt">
+                        <%= post.content.substring(0, 150) %>...
+                    </p>
+                    <div class="post-footer">
+                        <span class="likes"><i class="far fa-heart"></i> <%= post.likes ? post.likes.length : 0 %></span>
+                        <a href="/posts/<%= post._id %>" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+            <% }) %>
+        <% } else { %>
+            <p>No posts found. Be the first to share something!</p>
+        <% } %>
+    </div>
+</section>

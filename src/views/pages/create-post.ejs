@@ -1,0 +1,28 @@
+<div class="form-container-full">
+    <header class="section-header">
+        <h1>Create a New Post</h1>
+        <p>Share your insights with the developer community</p>
+    </header>
+
+    <form id="post-form">
+        <div class="form-group">
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title" placeholder="e.g. Mastering React Hooks" required maxlength="100">
+        </div>
+        <div class="form-group">
+            <label for="content">Content (Markdown supported in future)</label>
+            <textarea id="content" name="content" rows="12" placeholder="Write your post here..." required></textarea>
+        </div>
+        <div class="form-actions">
+            <a href="/dashboard" class="btn btn-outline">Cancel</a>
+            <button type="submit" class="btn btn-primary">Publish Post</button>
+        </div>
+    </form>
+    <div id="alert" class="alert-hidden"></div>
+</div>
+
+<style>
+    .form-container-full { max-width: 800px; margin: 4rem auto; background: var(--bg-card); padding: 3rem; border-radius: 20px; border: 1px solid var(--border-color); }
+    .form-actions { display: flex; justify-content: flex-end; gap: 1rem; margin-top: 2rem; }
+    textarea { resize: vertical; min-height: 300px; }
+</style>

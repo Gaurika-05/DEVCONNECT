@@ -1,0 +1,42 @@
+<header class="dashboard-header">
+    <div>
+        <h1>Welcome, <%= user.name %>!</h1>
+        <p>Manage your posts and profile</p>
+    </div>
+    <a href="/posts/new" class="btn btn-primary">Create New Post</a>
+</header>
+
+<section class="user-posts">
+    <h2>Your Posts</h2>
+    <div class="posts-grid">
+        <% if (posts && posts.length > 0) { %>
+            <% posts.forEach(post => { %>
+                <article class="post-card">
+                    <h3 class="post-title">
+                        <a href="/posts/<%= post._id %>"><%= post.title %></a>
+                    </h3>
+                    <p class="post-excerpt">
+                        <%= post.content.substring(0, 100) %>...
+                    </p>
+                    <div class="post-actions">
+                        <a href="/posts/<%= post._id %>/edit" class="btn btn-outline btn-sm">Edit</a>
+                        <button class="btn btn-danger btn-sm delete-post-btn" data-id="<%= post._id %>">Delete</button>
+                    </div>
+                </article>
+            <% }) %>
+        <% } else { %>
+            <div class="empty-state">
+                <p>You haven't written any posts yet.</p>
+                <a href="/posts/new" class="btn btn-primary">Write your first post</a>
+            </div>
+        <% } %>
+    </div>
+</section>
+
+<style>
+    .btn-sm { padding: 0.4rem 1rem; font-size: 0.85rem; }
+    .btn-danger { background: #ef4444; color: white !important; border: none; }
+    .btn-danger:hover { background: #dc2626; }
+    .post-actions { display: flex; gap: 1rem; margin-top: 1rem; }
+    .empty-state { text-align: center; padding: 4rem; background: var(--bg-card); border-radius: 16px; border: 1px dashed var(--border-color); grid-column: 1 / -1; }
+</style>

@@ -1,0 +1,76 @@
+<article class="post-detail">
+    <header class="post-header">
+        <div class="post-meta">
+            <div class="author-info">
+                <span class="author-name"><%= post.author ? post.author.name : "Unknown User" %></span>
+                <span class="post-date">Published on <%= post.createdAt ? new Date(post.createdAt).toLocaleDateString() : "Recently" %></span>
+            </div>
+        </div>
+        <h1 class="post-full-title"><%= post.title %></h1>
+    </header>
+
+    <div class="post-content">
+        <%= post.content %>
+    </div>
+
+    <footer class="post-footer-detail">
+        <div class="post-stats">
+            <button class="like-btn" id="like-btn" data-id="<%= post._id %>">
+                <i class="<%= (user && post.likes && post.likes.includes(user.id)) ? 'fas' : 'far' %> fa-heart"></i> 
+                <span id="like-count"><%= post.likes ? post.likes.length : 0 %></span> Likes
+            </button>
+        </div>
+    </footer>
+
+    <section class="comments-section">
+        <h3>Comments (<%= post.comments.length %>)</h3>
+        
+        <% if (user) { %>
+            <form id="comment-form" class="comment-form" data-id="<%= post._id %>">
+                <textarea name="content" placeholder="Add a comment..." required></textarea>
+                <button type="submit" class="btn btn-primary">Post Comment</button>
+            </form>
+        <% } else { %>
+            <p class="login-prompt">Please <a href="/login">login</a> to leave a comment.</p>
+        <% } %>
+
+        <div class="comments-list">
+            <% if (post.comments && post.comments.length > 0) { %>
+                <% post.comments.sort((a,b) => b.createdAt - a.createdAt).forEach(comment => { %>
+                    <div class="comment-item">
+                        <div class="comment-body">
+                            <div class="comment-meta">
+                                <strong><%= comment.author ? comment.author.name : "Unknown User" %></strong>
+                                <span><%= comment.createdAt ? new Date(comment.createdAt).toLocaleDateString() : "Recently" %></span>
+                            </div>
+                            <p><%= comment.content %></p>
+                        </div>
+                    </div>
+                <% }) %>
+            <% } else { %>
+                <p>No comments yet.</p>
+            <% } %>
+        </div>
+    </section>
+</article>
+
+<style>
+    .post-detail { max-width: 800px; margin: 4rem auto; }
+    .author-avatar-large { width: 50px; height: 50px; border-radius: 50%; }
+    .post-meta { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; }
+    .author-info { display: flex; flex-direction: column; }
+    .post-full-title { font-size: 3rem; font-weight: 800; line-height: 1.2; margin-bottom: 2rem; }
+    .post-content { font-size: 1.2rem; line-height: 1.8; color: #e2e8f0; white-space: pre-wrap; margin-bottom: 4rem; }
+    .post-footer-detail { border-top: 1px solid var(--border-color); padding: 2rem 0; }
+    .like-btn { background: none; border: 1px solid var(--border-color); color: var(--text-main); padding: 0.5rem 1.5rem; border-radius: 30px; cursor: pointer; transition: all 0.3s; }
+    .like-btn:hover { border-color: var(--primary-color); color: var(--primary-color); }
+    .like-btn i.fas { color: #ef4444; }
+    
+    .comments-section { margin-top: 4rem; padding-top: 4rem; border-top: 1px solid var(--border-color); }
+    .comment-form { margin: 2rem 0; }
+    .comment-form textarea { width: 100%; padding: 1rem; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; color: white; margin-bottom: 1rem; }
+    .comment-item { display: flex; gap: 1rem; margin-bottom: 2rem; }
+    .comment-avatar { width: 40px; height: 40px; border-radius: 50%; }
+    .comment-body { background: var(--bg-card); padding: 1rem 1.5rem; border-radius: 16px; flex: 1; }
+    .comment-meta { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.9rem; color: var(--text-muted); }
+</style>

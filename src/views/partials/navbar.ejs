@@ -1,0 +1,24 @@
+<nav class="navbar">
+    <div class="container nav-content">
+        <a href="/" class="logo">
+            <i class="fas fa-code"></i> Dev<span>Connect</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="/">Explore</a></li>
+            <% if (user) { %>
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li><a href="/posts/new" class="btn btn-primary">Write</a></li>
+                <li class="user-profile">
+                    <span style="color: white; margin-right: 15px;">Hi, <%= user.name %></span>
+                    <a href="/api/auth/logout" id="logout-btn" class="btn btn-outline" style="padding: 5px 10px; font-size: 14px;">Logout</a>
+                </li>
+            <% } else { %>
+                <li><a href="/login">Login</a></li>
+                <li><a href="/register" class="btn btn-outline">Register</a></li>
+            <% } %>
+        </ul>
+        <div class="menu-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</nav>
